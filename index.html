@@ -7,7 +7,7 @@
   <meta name="description" content="แบบทดสอบบุคลิกภาพความเสี่ยง 8 Type และคำนวณ Protection Gap สำหรับเจ้าของกิจการ SME และคนค้าขายในเมือง" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600;700&family=Prompt:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600;700&family=Prompt:wght@500;600;700;800&family=Shrikhand&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -23,7 +23,29 @@
           <path d="M15 18l-6-6 6-6" />
         </svg>
       </button>
-      <div class="topbar-brand" id="topbar-title">RiskType</div>
+      <div class="topbar-brand-wrap">
+        <!-- โลโก้ RiskType เวอร์ชันพื้นน้ำเงิน -->
+        <svg class="topbar-logo-svg" viewBox="0 0 310 105" role="img" aria-label="RiskType">
+          <!-- Coral backing tag -->
+          <rect x="26" y="30" width="54" height="62" rx="10" fill="#EF8160" transform="rotate(6 53 61)" />
+          <!-- Curved string -->
+          <path d="M 38 34 Q 35 12 49 6" fill="none" stroke="#FFFDE6" stroke-width="4.5" stroke-linecap="round" />
+          <!-- Main Cream Hang-Tag -->
+          <path d="M 18 33 Q 18 24 27 24 L 62 24 Q 71 24 71 33 L 71 84 L 44.5 93 L 18 84 Z" fill="#FFFDE6" transform="rotate(-7 44 58)" />
+          <!-- Coral Eyelet -->
+          <circle cx="38" cy="34" r="4.5" fill="#EF8160" />
+          <!-- Navy R inside tag -->
+          <text x="45" y="79" text-anchor="middle" font-family="Shrikhand, Prompt, cursive" font-size="46" fill="#124D81" transform="rotate(-7 45 64)">R</text>
+          <!-- Sparkles -->
+          <path d="M 96 22 L 98.5 28.5 L 105 31 L 98.5 33.5 L 96 40 L 93.5 33.5 L 87 31 L 93.5 28.5 Z" fill="#FFFDE6" />
+          <path d="M 294 82 L 296 87 L 301 89 L 296 91 L 294 96 L 292 91 L 287 89 L 292 87 Z" fill="#EF8160" />
+          <!-- Coral 3D offset shadow for iskType -->
+          <text x="82" y="83" font-family="Shrikhand, Prompt, cursive" font-size="52" fill="#EF8160" stroke="#EF8160" stroke-width="7" stroke-linejoin="round" letter-spacing="0.5">iskType</text>
+          <!-- Cream foreground iskType -->
+          <text x="78" y="78" font-family="Shrikhand, Prompt, cursive" font-size="52" fill="#FFFDE6" letter-spacing="0.5">iskType</text>
+        </svg>
+        <span class="topbar-screen-pill" id="topbar-title"></span>
+      </div>
       <button type="button" class="icon-btn" id="btn-topbar-home" aria-label="กลับหน้าแรก">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
           <path d="M3 10.5L12 3l9 7.5" />
@@ -41,8 +63,29 @@
           <span class="oic-dot"></span>
           <span>SME RISK PERSONALITY &amp; PROTECTION GAP</span>
         </div>
-        <h1 class="brand-logo">
-          <span class="logo-risk">Risk</span><span class="logo-type">Type</span>
+        <h1 class="brand-logo-wrap" aria-label="RiskType">
+          <!-- โลโก้ RiskType เวอร์ชันพื้นครีม สไตล์ป้ายแท็ก "ลองไซซ์ดิ" -->
+          <svg class="hero-logo-svg" viewBox="0 0 320 112" role="img" aria-label="RiskType">
+            <!-- Coral backing tag -->
+            <rect x="27" y="32" width="56" height="66" rx="11" fill="#EF8160" transform="rotate(6 55 65)" />
+            <!-- Curved string -->
+            <path d="M 39 36 Q 36 12 52 6" fill="none" stroke="#124D81" stroke-width="4.5" stroke-linecap="round" />
+            <!-- Main Navy Hang-Tag -->
+            <path d="M 18 35 Q 18 26 27 26 L 64 26 Q 73 26 73 35 L 73 88 L 45.5 98 L 18 88 Z" fill="#124D81" transform="rotate(-7 45 62)" />
+            <!-- Coral Eyelet -->
+            <circle cx="39" cy="36" r="4.8" fill="#EF8160" />
+            <!-- Cream R inside tag -->
+            <text x="46" y="83" text-anchor="middle" font-family="Shrikhand, Prompt, cursive" font-size="48" fill="#FFFDE6" transform="rotate(-7 46 68)">R</text>
+            <!-- Sparkles -->
+            <path d="M 100 22 L 103 29 L 110 32 L 103 35 L 100 42 L 97 35 L 90 32 L 97 29 Z" fill="#5E7B9B" />
+            <path d="M 304 88 L 306.5 93.5 L 312 96 L 306.5 98.5 L 304 104 L 301.5 98.5 L 296 96 L 301.5 93.5 Z" fill="#EF8160" />
+            <!-- Coral 3D offset shadow -->
+            <text x="85" y="87" font-family="Shrikhand, Prompt, cursive" font-size="54" fill="#EF8160" stroke="#EF8160" stroke-width="10" stroke-linejoin="round" letter-spacing="0.5">iskType</text>
+            <!-- Cream sticker outline -->
+            <text x="80" y="82" font-family="Shrikhand, Prompt, cursive" font-size="54" fill="#FFFDE6" stroke="#FFFDE6" stroke-width="8" stroke-linejoin="round" letter-spacing="0.5">iskType</text>
+            <!-- Navy foreground iskType -->
+            <text x="80" y="82" font-family="Shrikhand, Prompt, cursive" font-size="54" fill="#124D81" letter-spacing="0.5">iskType</text>
+          </svg>
         </h1>
         <p class="home-subtitle">
           เช็กบุคลิกภาพความเสี่ยง 8 แบบ สำหรับเจ้าของกิจการ SME และคนค้าขายในเมือง พร้อมคำนวณ <strong>Protection Gap</strong> ฉบับเข้าใจง่าย!
@@ -58,7 +101,7 @@
             </svg>
           </span>
           <span class="btn-text-group">
-            <span class="btn-title">เริ่มทำแบบทดสอบ RiskType</span>
+            <span class="btn-title">เริ่มทำแบบทดสอบ <span class="rt-wordmark">RiskType</span></span>
             <span class="btn-sub">คำถามสถานการณ์ 9 ข้อ + คำนวณ Protection Gap</span>
           </span>
         </button>
@@ -89,7 +132,7 @@
     ====================================================== -->
     <section class="screen" id="screen-encyclopedia" aria-label="คลังตัวละครทั้ง 8 Type">
       <div class="section-banner">
-        <span class="banner-kicker">RISKTYPE GUIDE</span>
+        <span class="banner-kicker"><span class="rt-wordmark">RiskType</span> GUIDE</span>
         <h2>3 แกน × 2 ฝั่ง = 8 Type</h2>
         <p>รหัสบุคลิกภาพความเสี่ยง 3 ตัวอักษร บอกทั้งสิ่งที่คุณกังวล ขนาดช่องว่าง และความเข้าใจเรื่องความคุ้มครอง</p>
       </div>
@@ -251,7 +294,7 @@
         </div>
 
         <button type="submit" class="btn btn-primary btn-lg btn-block" id="btn-submit-gap">
-          <span class="btn-title">เปิดผลลัพธ์ RiskType &amp; Protection Gap!</span>
+          <span class="btn-title">เปิดผลลัพธ์ <span class="rt-wordmark">RiskType</span> &amp; Protection Gap!</span>
         </button>
       </form>
     </section>

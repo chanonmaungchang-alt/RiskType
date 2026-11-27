@@ -116,11 +116,11 @@
   // Navigation
   // ============================================================
   const SCREEN_TITLES = {
-    home: 'RiskType',
-    encyclopedia: 'คลังตัวละคร 8 Type',
-    quiz: 'แบบทดสอบ RiskType',
-    gap: 'คำนวณ Protection Gap',
-    result: 'ผลลัพธ์ RiskType'
+    home: '',
+    encyclopedia: 'คลัง 8 Type',
+    quiz: 'แบบทดสอบ',
+    gap: 'Protection Gap',
+    result: 'ผลลัพธ์'
   };
 
   function navigateTo(screenName) {
