@@ -465,7 +465,7 @@
         `${cx},${cy + r}`,
         `${cx - r},${cy}`
       ].join(' ');
-      return `<polygon points="${pts}" fill="${lvl === 1 ? '#FAF6EE' : 'none'}" stroke="#0F2947" stroke-opacity="${lvl === 1 ? '0.85' : '0.22'}" stroke-width="${lvl === 1 ? '2.5' : '1.4'}" stroke-dasharray="${lvl === 1 ? 'none' : '4 3'}" />`;
+      return `<polygon points="${pts}" fill="${lvl === 1 ? '#FFFDE6' : 'none'}" stroke="#5E7B9B" stroke-opacity="${lvl === 1 ? '0.65' : '0.28'}" stroke-width="${lvl === 1 ? '2' : '1.3'}" stroke-dasharray="${lvl === 1 ? 'none' : '4 3'}" />`;
     }).join('');
 
     // Data polygon coordinates (min visual radius 12% so diamond stays legible)
@@ -489,33 +489,33 @@
         ${gridPolygons}
 
         <!-- Cross Axes -->
-        <line x1="${cx}" y1="${cy - maxR}" x2="${cx}" y2="${cy + maxR}" stroke="#0F2947" stroke-opacity="0.28" stroke-width="1.5" />
-        <line x1="${cx - maxR}" y1="${cy}" x2="${cx + maxR}" y2="${cy}" stroke="#0F2947" stroke-opacity="0.28" stroke-width="1.5" />
+        <line x1="${cx}" y1="${cy - maxR}" x2="${cx}" y2="${cy + maxR}" stroke="#5E7B9B" stroke-opacity="0.32" stroke-width="1.4" />
+        <line x1="${cx - maxR}" y1="${cy}" x2="${cx + maxR}" y2="${cy}" stroke="#5E7B9B" stroke-opacity="0.32" stroke-width="1.4" />
 
         <!-- Data Diamond Area -->
-        <polygon points="${dataPolygonStr}" fill="rgba(24, 78, 132, 0.28)" stroke="#184E84" stroke-width="3.2" stroke-linejoin="round" />
+        <polygon points="${dataPolygonStr}" fill="rgba(18, 77, 129, 0.24)" stroke="#124D81" stroke-width="3" stroke-linejoin="round" />
 
         <!-- Vertices -->
         ${dataPts.map((p) => `
-          <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="6" fill="#EFD395" stroke="#0F2947" stroke-width="2.5" />
+          <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="6" fill="#EF8160" stroke="#FFFFFF" stroke-width="2.2" />
         `).join('')}
 
         <!-- Center Overall Badge -->
-        <rect x="${cx - 32}" y="${cy - 15}" width="64" height="30" rx="10" fill="#EFD395" stroke="#0F2947" stroke-width="2.2" />
-        <text x="${cx}" y="${cy + 5}" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="800" font-size="13" fill="#0F2947">${scores.overall}%</text>
+        <rect x="${cx - 32}" y="${cy - 15}" width="64" height="30" rx="12" fill="#EF8160" stroke="#FFFFFF" stroke-width="2" />
+        <text x="${cx}" y="${cy + 5}" text-anchor="middle" font-family="Prompt, sans-serif" font-weight="700" font-size="13" fill="#FFFFFF">${scores.overall}%</text>
 
         <!-- Axis Labels -->
-        <text x="${cx}" y="22" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="13" fill="#0F2947">เงินสำรองฉุกเฉิน</text>
-        <text x="${cx}" y="39" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="12" fill="#184E84">${scores.emergency}%</text>
+        <text x="${cx}" y="22" text-anchor="middle" font-family="Prompt, sans-serif" font-weight="600" font-size="12.5" fill="#124D81">เงินสำรองฉุกเฉิน</text>
+        <text x="${cx}" y="39" text-anchor="middle" font-family="Prompt, sans-serif" font-weight="700" font-size="12" fill="#EF8160">${scores.emergency}%</text>
 
-        <text x="334" y="${cy - 4}" text-anchor="end" font-family="Kanit, sans-serif" font-weight="700" font-size="12.5" fill="#0F2947">สุขภาพ</text>
-        <text x="334" y="${cy + 13}" text-anchor="end" font-family="Kanit, sans-serif" font-weight="700" font-size="12" fill="#184E84">${scores.health}%</text>
+        <text x="334" y="${cy - 4}" text-anchor="end" font-family="Prompt, sans-serif" font-weight="600" font-size="12" fill="#124D81">สุขภาพ</text>
+        <text x="334" y="${cy + 13}" text-anchor="end" font-family="Prompt, sans-serif" font-weight="700" font-size="12" fill="#EF8160">${scores.health}%</text>
 
-        <text x="${cx}" y="268" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="13" fill="#0F2947">เกราะร้านค้า &amp; สต๊อก</text>
-        <text x="${cx}" y="285" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="12" fill="#184E84">${scores.shop}%</text>
+        <text x="${cx}" y="268" text-anchor="middle" font-family="Prompt, sans-serif" font-weight="600" font-size="12.5" fill="#124D81">เกราะร้านค้า &amp; สต๊อก</text>
+        <text x="${cx}" y="285" text-anchor="middle" font-family="Prompt, sans-serif" font-weight="700" font-size="12" fill="#EF8160">${scores.shop}%</text>
 
-        <text x="6" y="${cy - 4}" text-anchor="start" font-family="Kanit, sans-serif" font-weight="700" font-size="12.5" fill="#0F2947">ความรู้</text>
-        <text x="6" y="${cy + 13}" text-anchor="start" font-family="Kanit, sans-serif" font-weight="700" font-size="12" fill="#184E84">${scores.literacy}%</text>
+        <text x="6" y="${cy - 4}" text-anchor="start" font-family="Prompt, sans-serif" font-weight="600" font-size="12" fill="#124D81">ความรู้</text>
+        <text x="6" y="${cy + 13}" text-anchor="start" font-family="Prompt, sans-serif" font-weight="700" font-size="12" fill="#EF8160">${scores.literacy}%</text>
       </svg>
     `;
   }
