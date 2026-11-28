@@ -119,6 +119,7 @@ p {
   width: auto;
   display: block;
   flex-shrink: 0;
+  overflow: visible;
 }
 
 .topbar-screen-pill {
@@ -140,9 +141,9 @@ p {
 }
 
 .rt-wordmark {
-  font-family: 'Shrikhand', 'Prompt', cursive;
+  font-family: 'Chonburi', 'Prompt', serif;
   font-weight: 400;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.02em;
   display: inline-block;
 }
 
@@ -372,9 +373,11 @@ p {
 
 .hero-logo-svg {
   width: 100%;
-  max-width: 310px;
+  max-width: 268px;
   height: auto;
   display: block;
+  margin: 0 auto;
+  overflow: visible;
   filter: drop-shadow(0 6px 14px rgba(18, 77, 129, 0.1));
 }
 

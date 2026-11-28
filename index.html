@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>RiskType — แบบทดสอบบุคลิกภาพความเสี่ยง &amp; Protection Gap</title>
-  <meta name="description" content="แบบทดสอบบุคลิกภาพความเสี่ยง 8 Type และคำนวณ Protection Gap สำหรับเจ้าของกิจการ SME และคนค้าขายในเมือง" />
+  <title>วัดไซซ์ — แบบทดสอบบุคลิกภาพความเสี่ยง &amp; Protection Gap</title>
+  <meta name="description" content="วัดไซซ์ — แบบทดสอบบุคลิกภาพความเสี่ยง 8 Type และคำนวณ Protection Gap สำหรับเจ้าของกิจการ SME และคนค้าขายในเมือง" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600;700&family=Prompt:wght@500;600;700;800&family=Shrikhand&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Chonburi&family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600;700&family=Prompt:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -24,8 +24,8 @@
         </svg>
       </button>
       <div class="topbar-brand-wrap">
-        <!-- โลโก้ RiskType เวอร์ชันพื้นน้ำเงิน -->
-        <svg class="topbar-logo-svg" viewBox="0 0 310 105" role="img" aria-label="RiskType">
+        <!-- โลโก้ วัดไซซ์ เวอร์ชันพื้นน้ำเงิน -->
+        <svg class="topbar-logo-svg" viewBox="0 0 264 116" role="img" aria-label="วัดไซซ์">
           <!-- Coral backing tag -->
           <rect x="26" y="30" width="54" height="62" rx="10" fill="#EF8160" transform="rotate(6 53 61)" />
           <!-- Curved string -->
@@ -34,15 +34,15 @@
           <path d="M 18 33 Q 18 24 27 24 L 62 24 Q 71 24 71 33 L 71 84 L 44.5 93 L 18 84 Z" fill="#FFFDE6" transform="rotate(-7 44 58)" />
           <!-- Coral Eyelet -->
           <circle cx="38" cy="34" r="4.5" fill="#EF8160" />
-          <!-- Navy R inside tag -->
-          <text x="45" y="79" text-anchor="middle" font-family="Shrikhand, Prompt, cursive" font-size="46" fill="#124D81" transform="rotate(-7 45 64)">R</text>
+          <!-- Navy วั inside tag -->
+          <text x="46" y="81" text-anchor="middle" font-family="Chonburi, Prompt, serif" font-size="42" fill="#124D81" transform="rotate(-7 46 66)">วั</text>
           <!-- Sparkles -->
-          <path d="M 96 22 L 98.5 28.5 L 105 31 L 98.5 33.5 L 96 40 L 93.5 33.5 L 87 31 L 93.5 28.5 Z" fill="#FFFDE6" />
-          <path d="M 294 82 L 296 87 L 301 89 L 296 91 L 294 96 L 292 91 L 287 89 L 292 87 Z" fill="#EF8160" />
-          <!-- Coral 3D offset shadow for iskType -->
-          <text x="82" y="83" font-family="Shrikhand, Prompt, cursive" font-size="52" fill="#EF8160" stroke="#EF8160" stroke-width="7" stroke-linejoin="round" letter-spacing="0.5">iskType</text>
-          <!-- Cream foreground iskType -->
-          <text x="78" y="78" font-family="Shrikhand, Prompt, cursive" font-size="52" fill="#FFFDE6" letter-spacing="0.5">iskType</text>
+          <path d="M 96 20 L 98.5 26.5 L 105 29 L 98.5 31.5 L 96 38 L 93.5 31.5 L 87 29 L 93.5 26.5 Z" fill="#FFFDE6" />
+          <path d="M 248 86 L 250 91 L 255 93 L 250 95 L 248 100 L 246 95 L 241 93 L 246 91 Z" fill="#EF8160" />
+          <!-- Coral 3D offset shadow for ดไซซ์ -->
+          <text x="87" y="88" font-family="Chonburi, Prompt, serif" font-size="52" fill="#EF8160" stroke="#EF8160" stroke-width="7" stroke-linejoin="round" letter-spacing="0.5">ดไซซ์</text>
+          <!-- Cream foreground ดไซซ์ -->
+          <text x="83" y="83" font-family="Chonburi, Prompt, serif" font-size="52" fill="#FFFDE6" letter-spacing="0.5">ดไซซ์</text>
         </svg>
         <span class="topbar-screen-pill" id="topbar-title"></span>
       </div>
@@ -57,15 +57,15 @@
     <!-- ======================================================
          SCREEN 1: HOME (หน้าจอโฮม)
     ====================================================== -->
-    <section class="screen active" id="screen-home" aria-label="หน้าแรก RiskType">
+    <section class="screen active" id="screen-home" aria-label="หน้าแรก วัดไซซ์">
       <div class="home-header">
         <div class="oic-badge">
           <span class="oic-dot"></span>
           <span>SME RISK PERSONALITY &amp; PROTECTION GAP</span>
         </div>
-        <h1 class="brand-logo-wrap" aria-label="RiskType">
-          <!-- โลโก้ RiskType เวอร์ชันพื้นครีม สไตล์ป้ายแท็ก "ลองไซซ์ดิ" -->
-          <svg class="hero-logo-svg" viewBox="0 0 320 112" role="img" aria-label="RiskType">
+        <h1 class="brand-logo-wrap" aria-label="วัดไซซ์">
+          <!-- โลโก้ วัดไซซ์ เวอร์ชันพื้นครีม สไตล์ป้ายแท็ก "ลองไซซ์ดิ" -->
+          <svg class="hero-logo-svg" viewBox="0 0 272 124" role="img" aria-label="วัดไซซ์">
             <!-- Coral backing tag -->
             <rect x="27" y="32" width="56" height="66" rx="11" fill="#EF8160" transform="rotate(6 55 65)" />
             <!-- Curved string -->
@@ -74,17 +74,17 @@
             <path d="M 18 35 Q 18 26 27 26 L 64 26 Q 73 26 73 35 L 73 88 L 45.5 98 L 18 88 Z" fill="#124D81" transform="rotate(-7 45 62)" />
             <!-- Coral Eyelet -->
             <circle cx="39" cy="36" r="4.8" fill="#EF8160" />
-            <!-- Cream R inside tag -->
-            <text x="46" y="83" text-anchor="middle" font-family="Shrikhand, Prompt, cursive" font-size="48" fill="#FFFDE6" transform="rotate(-7 46 68)">R</text>
+            <!-- Cream วั inside tag -->
+            <text x="47" y="85" text-anchor="middle" font-family="Chonburi, Prompt, serif" font-size="44" fill="#FFFDE6" transform="rotate(-7 47 70)">วั</text>
             <!-- Sparkles -->
-            <path d="M 100 22 L 103 29 L 110 32 L 103 35 L 100 42 L 97 35 L 90 32 L 97 29 Z" fill="#5E7B9B" />
-            <path d="M 304 88 L 306.5 93.5 L 312 96 L 306.5 98.5 L 304 104 L 301.5 98.5 L 296 96 L 301.5 93.5 Z" fill="#EF8160" />
+            <path d="M 100 20 L 103 27 L 110 30 L 103 33 L 100 40 L 97 33 L 90 30 L 97 27 Z" fill="#5E7B9B" />
+            <path d="M 254 92 L 256.5 97.5 L 262 100 L 256.5 102.5 L 254 108 L 251.5 102.5 L 246 100 L 251.5 97.5 Z" fill="#EF8160" />
             <!-- Coral 3D offset shadow -->
-            <text x="85" y="87" font-family="Shrikhand, Prompt, cursive" font-size="54" fill="#EF8160" stroke="#EF8160" stroke-width="10" stroke-linejoin="round" letter-spacing="0.5">iskType</text>
+            <text x="90" y="92" font-family="Chonburi, Prompt, serif" font-size="54" fill="#EF8160" stroke="#EF8160" stroke-width="10" stroke-linejoin="round" letter-spacing="0.5">ดไซซ์</text>
             <!-- Cream sticker outline -->
-            <text x="80" y="82" font-family="Shrikhand, Prompt, cursive" font-size="54" fill="#FFFDE6" stroke="#FFFDE6" stroke-width="8" stroke-linejoin="round" letter-spacing="0.5">iskType</text>
-            <!-- Navy foreground iskType -->
-            <text x="80" y="82" font-family="Shrikhand, Prompt, cursive" font-size="54" fill="#124D81" letter-spacing="0.5">iskType</text>
+            <text x="85" y="87" font-family="Chonburi, Prompt, serif" font-size="54" fill="#FFFDE6" stroke="#FFFDE6" stroke-width="8" stroke-linejoin="round" letter-spacing="0.5">ดไซซ์</text>
+            <!-- Navy foreground ดไซซ์ -->
+            <text x="85" y="87" font-family="Chonburi, Prompt, serif" font-size="54" fill="#124D81" letter-spacing="0.5">ดไซซ์</text>
           </svg>
         </h1>
         <p class="home-subtitle">
@@ -101,7 +101,7 @@
             </svg>
           </span>
           <span class="btn-text-group">
-            <span class="btn-title">เริ่มทำแบบทดสอบ <span class="rt-wordmark">RiskType</span></span>
+            <span class="btn-title">เริ่มทำแบบทดสอบ <span class="rt-wordmark">วัดไซซ์</span></span>
             <span class="btn-sub">คำถามสถานการณ์ 9 ข้อ + คำนวณ Protection Gap</span>
           </span>
         </button>
@@ -132,7 +132,7 @@
     ====================================================== -->
     <section class="screen" id="screen-encyclopedia" aria-label="คลังตัวละครทั้ง 8 Type">
       <div class="section-banner">
-        <span class="banner-kicker"><span class="rt-wordmark">RiskType</span> GUIDE</span>
+        <span class="banner-kicker">คู่มือ <span class="rt-wordmark">วัดไซซ์</span></span>
         <h2>3 แกน × 2 ฝั่ง = 8 Type</h2>
         <p>รหัสบุคลิกภาพความเสี่ยง 3 ตัวอักษร บอกทั้งสิ่งที่คุณกังวล ขนาดช่องว่าง และความเข้าใจเรื่องความคุ้มครอง</p>
       </div>
@@ -294,7 +294,7 @@
         </div>
 
         <button type="submit" class="btn btn-primary btn-lg btn-block" id="btn-submit-gap">
-          <span class="btn-title">เปิดผลลัพธ์ <span class="rt-wordmark">RiskType</span> &amp; Protection Gap!</span>
+          <span class="btn-title">เปิดผลลัพธ์ <span class="rt-wordmark">วัดไซซ์</span> &amp; Protection Gap!</span>
         </button>
       </form>
     </section>
@@ -302,7 +302,7 @@
     <!-- ======================================================
          SCREEN 5: RESULT (ส่วนแสดงผลลัพธ์ฉบับเต็ม)
     ====================================================== -->
-    <section class="screen" id="screen-result" aria-label="ผลลัพธ์ RiskType ของคุณ">
+    <section class="screen" id="screen-result" aria-label="ผลลัพธ์ วัดไซซ์ ของคุณ">
       <!-- 1. ตัวละครตรงกลางจอ -->
       <div class="retro-card result-hero-card">
         <div class="result-top-ribbon">บุคลิกภาพความเสี่ยงของคุณคือ</div>
