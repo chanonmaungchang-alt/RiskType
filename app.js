@@ -99,7 +99,7 @@
   }
 
   function createSpriteHTML(charObj) {
-    return `<img src="assets/char-${charObj.code}.png" alt="${charObj.name}" class="char-img" />`;
+    return `<img src="assets/char-${charObj.code}.png?v=4" alt="${charObj.name}" class="char-img" />`;
   }
 
   let toastTimer = null;
@@ -198,7 +198,7 @@
         <div class="modal-sprite-wrap">
           ${createSpriteHTML(ch)}
         </div>
-        <h3 id="modal-char-name" style="font-size:1.45rem; color:var(--oic-blue);">${ch.name} (${ch.gender})</h3>
+        <h3 id="modal-char-name" style="font-size:1.45rem; color:var(--oic-blue);">${ch.name}</h3>
         <div class="result-char-outfit" style="margin-top:4px;">ลุคเอกลักษณ์: ${ch.outfit}</div>
         <blockquote class="result-char-quote" style="font-size:0.98rem; margin-top:8px;">${ch.quote}</blockquote>
       </div>
@@ -688,7 +688,7 @@
     const ch = CHARACTERS[state.lastResult.typeCode];
     const r = state.lastResult;
     const text = [
-      `🎯 ผลแบบทดสอบ RiskType ของฉันคือ: ${ch.code} — ${ch.name}`,
+      `🎯 ผลแบบทดสอบ วัดไซซ์ ของฉันคือ: ${ch.code} — ${ch.name}`,
       `${ch.quote}`,
       `📊 ความพร้อมรวม: ${r.scores.overall}%`,
       `💰 Protection Gap รวม: ${formatBaht(r.totalGap)} บาท`,
