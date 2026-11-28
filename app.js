@@ -83,6 +83,10 @@
     modalCharBody: document.getElementById('modal-char-body'),
     btnModalClose: document.getElementById('btn-modal-close'),
 
+    btnOpenMethodology: document.getElementById('btn-open-methodology'),
+    methodologyModal: document.getElementById('methodology-modal'),
+    btnMethodologyClose: document.getElementById('btn-methodology-close'),
+
     btnAudioToggle: document.getElementById('btn-audio-toggle'),
     audioIconOn: document.getElementById('audio-icon-on'),
     audioIconOff: document.getElementById('audio-icon-off'),
@@ -563,64 +567,92 @@
       <div class="diamond-score-item"><span>ความรู้ประกัน</span><strong>${res.scores.literacy}%</strong></div>
     `;
 
-    // 4. Protection Gap Cards + Small Formulas
+    // 4. Protection Gap Cards + Small Formulas (แยก 4 มิติชัดเจนตามหลักประกันภัย)
     els.resTotalGapBanner.innerHTML = `
-      <div class="total-gap-label">มูลค่า Protection Gap รวมที่ควรเร่งปิดช่องว่าง</div>
+      <div class="total-gap-label">ประมาณการ Protection Gap รวม (4 มิติ) ที่ควรวางแผนปิดช่องว่าง</div>
       <div class="total-gap-amount">${formatBaht(res.totalGap)} บาท</div>
     `;
 
     const emergencyCardClass = res.emergencyGap === 0 ? 'is-safe' : '';
     const healthCardClass = res.healthGap === 0 ? 'is-safe' : '';
+    const lifeCardClass = res.lifeDebtGap === 0 ? 'is-safe' : '';
     const shopCardClass = res.hasShopWarning ? 'is-warning' : 'is-safe';
+
+    const lifeFormulaParts = [];
+    if (res.depObj.familyMonths > 0) {
+      lifeFormulaParts.push(`(ส่วนตัว ${formatBaht(res.personalMonthlyExpense)} × ${res.depObj.familyMonths} ด.)`);
+    }
+    if (res.depObj.debtMonths > 0) {
+      lifeFormulaParts.push(`(รายจ่ายรวม ${formatBaht(res.monthlyExpense)} × ${res.depObj.debtMonths} ด.)`);
+    }
+    const lifeFormulaStr = lifeFormulaParts.length > 0
+      ? `max(0, [${lifeFormulaParts.join(' + ')}] − ประกันชีวิต/สินเชื่อ ${formatBaht(res.existingLifeValue)}) = <strong>${formatBaht(res.lifeDebtGap)} บาท</strong>`
+      : `ไม่มีภาระคนข้างหลังหรือหนี้สินก้อนใหญ่เพิ่มเติม (เป้าหมาย = 0 บาท)`;
 
     els.resGapBreakdown.innerHTML = `
       <!-- 1. Emergency & Business Runway Gap -->
       <div class="gap-detail-card ${emergencyCardClass}">
         <div class="gap-detail-top">
-          <span class="gap-detail-title">1. ช่องว่างเงินสำรองฉุกเฉิน (${res.reserveMonths} เดือน)</span>
+          <span class="gap-detail-title">1. เงินสำรองฉุกเฉิน (${res.reserveMonths} เดือน)</span>
           <span class="gap-detail-value">${res.emergencyGap === 0 ? 'ครบแล้ว!' : formatBaht(res.emergencyGap) + ' บ.'}</span>
         </div>
         <p class="gap-detail-note">
           ${res.isExtendedRunway
-            ? `กลุ่ม <strong>${res.typeCode}</strong> มีความเสี่ยงเงินจมสต๊อก/เงินรั่วไหลสูง จึงปรับเกณฑ์สำรองเพิ่มเป็น <strong>9 เดือน</strong> (ฝั่งร้าน ~${formatBaht(res.shopMonthlyExpense)} + ส่วนตัว ~${formatBaht(res.personalMonthlyExpense)} บ./ด.)`
-            : `เกณฑ์มาตรฐานสำรอง <strong>6 เดือน</strong> (แบ่งเป็นฝั่งร้าน ~${formatBaht(res.shopMonthlyExpense)} + ส่วนตัว ~${formatBaht(res.personalMonthlyExpense)} บ./ด.)`}
+            ? `กลุ่ม <strong>${res.typeCode}</strong> มีความเสี่ยงเงินจมสต๊อก/สภาพคล่องรั่วไหลสูง จึงปรับเกณฑ์สำรองเป็น <strong>9 เดือน</strong> (ร้าน ~${formatBaht(res.shopMonthlyExpense)} + ส่วนตัว ~${formatBaht(res.personalMonthlyExpense)} บ./ด.)`
+            : `เกณฑ์มาตรฐานอาชีพอิสระ/SME สำรอง <strong>6 เดือน</strong> (ร้าน ~${formatBaht(res.shopMonthlyExpense)} + ส่วนตัว ~${formatBaht(res.personalMonthlyExpense)} บ./ด.)`}
         </p>
         <div class="gap-formula-box">
           <strong>สูตร:</strong> max(0, (ค่าใช้จ่าย ${formatBaht(res.monthlyExpense)} × ${res.reserveMonths} เดือน) − เงินสำรองที่มี ${formatBaht(res.emergencyFund)}) = <strong>${formatBaht(res.emergencyGap)} บาท</strong>
         </div>
       </div>
 
-      <!-- 2. Health & Family Gap -->
+      <!-- 2. Health & Critical Illness Gap -->
       <div class="gap-detail-card ${healthCardClass}">
         <div class="gap-detail-top">
-          <span class="gap-detail-title">2. ช่องว่างคุ้มครองสุขภาพ &amp; คนข้างหลัง</span>
+          <span class="gap-detail-title">2. สุขภาพ &amp; โรคร้ายแรง</span>
           <span class="gap-detail-value">${res.healthGap === 0 ? 'เพียงพอแล้ว!' : formatBaht(res.healthGap) + ' บ.'}</span>
         </div>
         <p class="gap-detail-note">
-          ฐานความคุ้มครองแกน <strong>${res.axis1}</strong> = <strong>${formatBaht(res.baseHealthBenchmark)} บาท</strong>${res.depObj.extraCoverage > 0 ? ` + ${res.depObj.extraNote}` : ' (ไม่มีภาระคนข้างหลัง/หนี้ก้อนใหญ่เพิ่มเติม)'}
+          ${res.axis1 === 'P'
+            ? 'แกนหลักของคุณคือ <strong>P (เสี่ยงที่ตัวคน)</strong> อ้างอิงเกณฑ์ค่ารักษาโรคร้ายแรง รพ.เอกชนที่ <strong>2,500,000 บาท</strong> (หักลบเฉพาะวงเงินสุขภาพ)'
+            : 'อ้างอิงเกณฑ์ค่ารักษาโรคร้ายแรงมาตรฐานที่ <strong>1,500,000 บาท</strong> (หักลบเฉพาะวงเงินสุขภาพ)'}
         </p>
         <div class="gap-formula-box">
-          <strong>สูตร:</strong> max(0, (ฐาน ${formatBaht(res.baseHealthBenchmark)}${res.depObj.extraCoverage > 0 ? ' + ภาระ ' + formatBaht(res.depObj.extraCoverage) : ''}) − วงเงินที่มี ${formatBaht(res.existingHealthValue)}) = <strong>${formatBaht(res.healthGap)} บาท</strong>
+          <strong>สูตร:</strong> max(0, เกณฑ์สุขภาพ ${formatBaht(res.healthBenchmark)} − วงเงินสุขภาพที่มี ${formatBaht(res.existingHealthValue)}) = <strong>${formatBaht(res.healthGap)} บาท</strong>
         </div>
       </div>
 
-      <!-- 3. Shop & Asset Gap -->
+      <!-- 3. Life & Debt Protection Gap -->
+      <div class="gap-detail-card ${lifeCardClass}">
+        <div class="gap-detail-top">
+          <span class="gap-detail-title">3. คุ้มครองครอบครัว &amp; ภาระหนี้สิน</span>
+          <span class="gap-detail-value">${res.lifeDebtBenchmark === 0 ? 'ไม่มีภาระเพิ่ม' : (res.lifeDebtGap === 0 ? 'เพียงพอแล้ว!' : formatBaht(res.lifeDebtGap) + ' บ.')}</span>
+        </div>
+        <p class="gap-detail-note">
+          ${res.depObj.desc} (แยกออกจากประกันสุขภาพและหักลบด้วยประกันชีวิต/สินเชื่อโดยเฉพาะ)
+        </p>
+        <div class="gap-formula-box">
+          <strong>สูตร:</strong> ${lifeFormulaStr}
+        </div>
+      </div>
+
+      <!-- 4. Shop & Business Interruption Gap -->
       <div class="gap-detail-card ${shopCardClass}">
         <div class="gap-detail-top">
-          <span class="gap-detail-title">3. ความเสี่ยงร้านค้า &amp; ธุรกิจหยุดชะงัก (BI)</span>
+          <span class="gap-detail-title">4. ร้านค้า &amp; ธุรกิจหยุดชะงัก (BI)</span>
           <span class="gap-detail-value">${res.hasShopWarning ? formatBaht(res.shopGap) + ' บ.' : (res.hasShopInsurance ? 'มีเกราะแล้ว' : 'เฝ้าระวัง')}</span>
         </div>
         <p class="gap-detail-note">
           ${res.hasShopWarning
-            ? `⚠️ <strong>คำเตือนจุดบอดธุรกิจหยุดชะงัก!</strong> คุณมีความเสี่ยงฝั่งร้านสูง (${res.ratioObj.label}) แต่ยังไม่มีประกันร้านค้า/สต๊อกสินค้า หากเกิดเหตุร้านปิดชั่วคราวจะกระทบกระแสเงินสดทันที`
+            ? `⚠️ <strong>คำเตือนจุดบอดธุรกิจหยุดชะงัก!</strong> คุณมีรายจ่ายฝั่งร้าน ~<strong>${formatBaht(res.shopMonthlyExpense)} บ./ด.</strong> (${res.ratioObj.label}) แต่ยังไม่มีประกันร้านค้า/สต๊อกสินค้า`
             : (res.hasShopInsurance
               ? 'เยี่ยมมาก! คุณมีประกันร้านค้า/สต๊อกสินค้าแล้ว แนะนำเช็กทุนประกันให้ตรงกับมูลค่าสต๊อกปัจจุบันทุกปี'
               : 'ความเสี่ยงหลักของคุณอยู่ที่ตัวบุคคล (P) แต่หากมีหน้าร้านหรือสต๊อกมูลค่าสูง ควรพิจารณาทำประกันร้านค้าเสริมไว้ด้วย')}
         </p>
         <div class="gap-formula-box">
           ${res.hasShopWarning
-            ? `<strong>สูตร:</strong> ค่าใช้จ่าย ${formatBaht(res.monthlyExpense)} × 3 เดือน × ตัวคูณสัดส่วนร้าน (${res.ratioObj.biFactor}x) = <strong>${formatBaht(res.shopGap)} บาท</strong>`
-            : `<strong>เกณฑ์ตรวจ:</strong> กลุ่มเสี่ยงร้าน (แกน S หรือรายจ่ายหนักร้าน 70%) ที่ไม่มีประกันร้านค้า/สต๊อก จะคิดมูลค่าความเสี่ยงเบื้องต้น (ของคุณ = 0 บาท)`}
+            ? `<strong>สูตร:</strong> รายจ่ายฝั่งร้านค้า ${formatBaht(res.shopMonthlyExpense)} × 3 เดือน (ระยะฟื้นฟูกิจการเบื้องต้น) = <strong>${formatBaht(res.shopGap)} บาท</strong>`
+            : `<strong>เกณฑ์ตรวจ:</strong> กลุ่มเสี่ยงร้าน (แกน S หรือรายจ่ายหนักร้าน 70%) ที่ไม่มีประกันร้านค้า จะคิดจากรายจ่ายฝั่งร้าน × 3 เดือน (ของคุณ = 0 บาท)`}
         </div>
       </div>
     `;
@@ -633,9 +665,11 @@
       dynamicRecs.unshift(`เติมเงินสำรองฉุกเฉินเพิ่มอีก ${formatBaht(res.emergencyGap)} บาท เพื่อให้ครบเกณฑ์ ${res.reserveMonths} เดือน (${formatBaht(res.targetReserve)} บาท)`);
     }
     if (res.hasShopWarning) {
-      dynamicRecs.unshift(`ปิดจุดบอดร้านค้าด่วน! พิจารณาประกันภัยร้านค้า SME + สต๊อกสินค้า + ธุรกิจหยุดชะงัก (มูลค่าความเสี่ยงเบื้องต้น ${formatBaht(res.shopGap)} บาท)`);
+      dynamicRecs.unshift(`ปิดจุดบอดร้านค้าด่วน! พิจารณาประกันภัยร้านค้า SME + สต๊อกสินค้า + ธุรกิจหยุดชะงัก (รายจ่ายร้าน 3 เดือน = ${formatBaht(res.shopGap)} บาท)`);
+    } else if (res.lifeDebtGap > 0) {
+      dynamicRecs.unshift(`พิจารณาประกันชีวิตหรือประกันคุ้มครองสินเชื่อเพิ่มเติมประมาณ ${formatBaht(res.lifeDebtGap)} บาท เพื่อคุ้มครองครอบครัวและภาระหนี้สิน`);
     } else if (res.healthGap > 0) {
-      dynamicRecs.push(`เสริมประกันสุขภาพเหมาจ่าย/โรคร้ายแรงเพิ่มอีกประมาณ ${formatBaht(res.healthGap)} บาท ให้ถึงวงเงินแนะนำ`);
+      dynamicRecs.push(`เสริมประกันสุขภาพเหมาจ่าย/โรคร้ายแรงเพิ่มอีกประมาณ ${formatBaht(res.healthGap)} บาท ให้ถึงเกณฑ์แนะนำ`);
     }
 
     // Keep top 4 crisp, non-redundant recommendations
@@ -694,7 +728,8 @@
       `💰 Protection Gap รวม: ${formatBaht(r.totalGap)} บาท`,
       `• เงินสำรองฉุกเฉิน (${r.reserveMonths} เดือน): ขาด ${formatBaht(r.emergencyGap)} บาท`,
       `• สุขภาพและโรคร้ายแรง: ขาด ${formatBaht(r.healthGap)} บาท`,
-      r.hasShopWarning ? `• ความเสี่ยงร้านค้าหยุดชะงัก: ${formatBaht(r.shopGap)} บาท` : null
+      r.lifeDebtBenchmark > 0 ? `• คุ้มครองครอบครัวและหนี้สิน: ขาด ${formatBaht(r.lifeDebtGap)} บาท` : null,
+      r.hasShopWarning ? `• ความเสี่ยงร้านค้าหยุดชะงัก (3 เดือน): ${formatBaht(r.shopGap)} บาท` : null
     ].filter(Boolean).join('\n');
 
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -749,9 +784,21 @@
     els.charModal.addEventListener('click', (e) => {
       if (e.target === els.charModal) closeCharacterModal();
     });
+
+    els.btnOpenMethodology.addEventListener('click', () => {
+      els.methodologyModal.hidden = false;
+    });
+    els.btnMethodologyClose.addEventListener('click', () => {
+      els.methodologyModal.hidden = true;
+    });
+    els.methodologyModal.addEventListener('click', (e) => {
+      if (e.target === els.methodologyModal) els.methodologyModal.hidden = true;
+    });
+
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !els.charModal.hidden) {
-        closeCharacterModal();
+      if (e.key === 'Escape') {
+        if (!els.charModal.hidden) closeCharacterModal();
+        if (!els.methodologyModal.hidden) els.methodologyModal.hidden = true;
       }
     });
   }

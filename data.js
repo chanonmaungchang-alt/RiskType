@@ -407,78 +407,90 @@ const EXPENSE_RATIO_OPTIONS = [
     id: 'shop70',
     label: 'หนักไปทางร้านค้า (70% ร้าน : 30% ส่วนตัว)',
     shopRatio: 0.7,
-    personalRatio: 0.3,
-    biFactor: 1.2
+    personalRatio: 0.3
   },
   {
     id: 'balanced50',
     label: 'พอๆ กัน (50% ร้าน : 50% ส่วนตัว)',
     shopRatio: 0.5,
-    personalRatio: 0.5,
-    biFactor: 1.0
+    personalRatio: 0.5
   },
   {
     id: 'personal70',
     label: 'หนักไปทางส่วนตัว (30% ร้าน : 70% ส่วนตัว)',
     shopRatio: 0.3,
-    personalRatio: 0.7,
-    biFactor: 0.8
+    personalRatio: 0.7
   }
 ];
 
-// ตัวเลือกภาระทางการเงินและคนข้างหลัง (ข้อ 4)
+// ตัวเลือกภาระทางการเงินและคนข้างหลัง (ข้อ 4 — อิงหลัก Expense Replacement)
 const DEPENDENTS_OPTIONS = [
   {
     id: 'single',
     label: 'ตัวคนเดียว / ไม่มีหนี้สินก้อนใหญ่',
-    extraCoverage: 0,
-    extraNote: 'ไม่มีภาระคนข้างหลังหรือหนี้สินก้อนใหญ่เพิ่มเติม'
+    familyMonths: 0,
+    debtMonths: 0,
+    desc: 'ยังไม่มีภาระคนข้างหลังหรือหนี้สินก้อนใหญ่ที่ต้องกันทุนสำรอง'
   },
   {
     id: 'family',
     label: 'มีครอบครัว / พ่อแม่ที่ต้องส่งเสียดูแล',
-    extraCoverage: 1000000,
-    extraNote: 'เพิ่มวงเงินคุ้มครองดูแลคนข้างหลัง +1,000,000 บาท'
+    familyMonths: 36,
+    debtMonths: 0,
+    desc: 'กันทุนดูแลคนข้างหลัง 3 ปี (รายจ่ายส่วนตัว × 36 เดือน) ตามหลัก Expense Replacement'
   },
   {
     id: 'debt',
     label: 'มีหนี้สินธุรกิจ / ผ่อนบ้าน-รถ ก้อนใหญ่',
-    extraCoverage: 1000000,
-    extraNote: 'เพิ่มวงเงินปิดความเสี่ยงภาระหนี้สิน +1,000,000 บาท'
+    familyMonths: 0,
+    debtMonths: 24,
+    desc: 'กันทุนรองรับภาระหนี้สิน 2 ปี (รายจ่ายรวม × 24 เดือน) ป้องกันทรัพย์สินถูกยึดช่วงวิกฤต'
   },
   {
     id: 'both',
     label: 'มีทั้งครอบครัวที่ต้องดูแล และหนี้สินก้อนใหญ่',
-    extraCoverage: 2000000,
-    extraNote: 'เพิ่มวงเงินคุ้มครองครอบครัวและปิดหนี้สิน +2,000,000 บาท'
+    familyMonths: 36,
+    debtMonths: 24,
+    desc: 'กันทุนดูแลคนข้างหลัง 3 ปี (รายจ่ายส่วนตัว × 36 ด.) + รองรับหนี้สิน 2 ปี (รายจ่ายรวม × 24 ด.)'
   }
 ];
 
-// ตัวเลือกความคุ้มครองที่มีอยู่แล้ว (ข้อ 5 — สำหรับคำนวณ Protection Gap)
+// ตัวเลือกความคุ้มครองที่มีอยู่แล้ว (ข้อ 5 — แยกประเภทความคุ้มครองชัดเจนตามหลักประกันภัย)
 const COVERAGE_OPTIONS = [
   {
     id: 'social',
     label: 'ประกันสังคม / บัตรทอง',
-    sublabel: 'ประเมินวงเงินเทียบเท่า ~100,000 บาท',
-    healthValue: 100000
+    sublabel: 'ค่าประมาณการเทียบเท่า ~100,000 บาท (คุ้มครองเฉพาะ รพ.ตามสิทธิ)',
+    healthValue: 100000,
+    lifeValue: 0
   },
   {
     id: 'basicHealth',
     label: 'ประกันสุขภาพส่วนตัว วงเงินพื้นฐาน',
-    sublabel: 'ประเมินวงเงิน ~300,000 บาท',
-    healthValue: 300000
+    sublabel: 'ประเมินวงเงินค่ารักษา ~300,000 บาท',
+    healthValue: 300000,
+    lifeValue: 0
   },
   {
     id: 'highHealth',
     label: 'ประกันสุขภาพเหมาจ่าย วงเงินสูง',
-    sublabel: 'ประเมินวงเงิน ~1,500,000 บาท',
-    healthValue: 1500000
+    sublabel: 'ประเมินวงเงินค่ารักษา ~1,500,000 บาท',
+    healthValue: 1500000,
+    lifeValue: 0
+  },
+  {
+    id: 'lifeInsurance',
+    label: 'ประกันชีวิต / ประกันคุ้มครองสินเชื่อ',
+    sublabel: 'ประเมินทุนคุ้มครองคนข้างหลัง/หนี้สิน ~1,000,000 บาท',
+    healthValue: 0,
+    lifeValue: 1000000
   },
   {
     id: 'shopInsurance',
     label: 'ประกันร้านค้า / สต๊อกสินค้า',
     sublabel: 'ช่วยปิดความเสี่ยงทรัพย์สิน & ธุรกิจหยุดชะงัก',
     healthValue: 0,
+    lifeValue: 0,
     isShop: true
   },
   {
@@ -486,12 +498,13 @@ const COVERAGE_OPTIONS = [
     label: 'ยังไม่มีอะไรเลย',
     sublabel: 'เริ่มต้นจากศูนย์ 0 บาท',
     healthValue: 0,
+    lifeValue: 0,
     isNone: true
   }
 ];
 
 // ============================================================
-// สูตรคำนวณ Protection Gap หลังบ้าน (ปรับตาม Type + 5 คำถาม)
+// สูตรคำนวณ Protection Gap (แยก 4 มิติตามหลักวางแผนการเงิน & ประกันภัย)
 // ============================================================
 function calculateProtectionGap({
   typeCode,
@@ -510,43 +523,52 @@ function calculateProtectionGap({
   const personalMonthlyExpense = Math.round(monthlyExpense * ratioObj.personalRatio);
 
   // 1. ช่องว่างเงินสำรองฉุกเฉิน (Emergency & Business Runway Gap)
-  // มาตรฐาน = 6 เดือน | พิเศษกลุ่ม S-W-K หรือ S-W-U = 9 เดือน
+  // มาตรฐาน SET/ธปท./CFP สำหรับอาชีพอิสระ/SME = 6 เดือน | กลุ่ม S-W-K, S-W-U = 9 เดือน
   const isExtendedRunway = (typeCode === 'S-W-K' || typeCode === 'S-W-U');
   const reserveMonths = isExtendedRunway ? 9 : 6;
   const targetReserve = monthlyExpense * reserveMonths;
   const emergencyGap = Math.max(0, targetReserve - emergencyFund);
 
-  // 2. ช่องว่างความคุ้มครองสุขภาพ โรคร้ายแรง & คนข้างหลัง (Health & Family Gap)
-  // ฐานมาตรฐาน = 1,500,000 บาท (แกน S) หรือ 2,500,000 บาท (แกน P)
-  // + ปรับเพิ่มตามภาระคนข้างหลัง/หนี้สิน (ข้อ 4)
-  const baseHealthBenchmark = (axis1 === 'P') ? 2500000 : 1500000;
-  const healthBenchmark = baseHealthBenchmark + depObj.extraCoverage;
-
+  // 2. ช่องว่างความคุ้มครองสุขภาพและโรคร้ายแรง (Health & Critical Illness Gap)
+  // อ้างอิงช่วงค่ารักษาโรคร้ายแรงใน รพ.เอกชนไทย: 1,500,000 บ. (แกน S) / 2,500,000 บ. (แกน P)
+  const healthBenchmark = (axis1 === 'P') ? 2500000 : 1500000;
   let existingHealthValue = 0;
+  let existingLifeValue = 0;
+
   if (!existingCoverage.includes('none')) {
     COVERAGE_OPTIONS.forEach((opt) => {
-      if (existingCoverage.includes(opt.id) && opt.healthValue > 0) {
-        existingHealthValue += opt.healthValue;
+      if (existingCoverage.includes(opt.id)) {
+        if (opt.healthValue > 0) existingHealthValue += opt.healthValue;
+        if (opt.lifeValue > 0) existingLifeValue += opt.lifeValue;
       }
     });
   }
   const healthGap = Math.max(0, healthBenchmark - existingHealthValue);
 
-  // 3. ช่องว่างความเสี่ยงร้านค้าและทรัพย์สิน (Shop & Asset Gap)
-  // หากแกน 1 เป็น S หรือสัดส่วนรายจ่ายหนักไปทางร้านค้า (70%) และไม่ได้เลือกประกันร้านค้า/สต๊อก
+  // 3. ช่องว่างคุ้มครองครอบครัวและภาระหนี้สิน (Life & Debt Protection Gap)
+  // แยกออกจากประกันสุขภาพอย่างชัดเจน: คำนวณตามหลัก Expense Replacement (หักด้วยประกันชีวิต/สินเชื่อ)
+  const familyNeed = personalMonthlyExpense * depObj.familyMonths;
+  const debtNeed = monthlyExpense * depObj.debtMonths;
+  const lifeDebtBenchmark = familyNeed + debtNeed;
+  const lifeDebtGap = Math.max(0, lifeDebtBenchmark - existingLifeValue);
+
+  // 4. ช่องว่างความเสี่ยงร้านค้าและธุรกิจหยุดชะงัก (Shop & Business Interruption Gap)
+  // คำนวณตรงจากรายจ่ายฝั่งร้านค้าต่อเดือน (Shop Fixed Cost) × 3 เดือน (ระยะฟื้นฟูกิจการเบื้องต้น)
   const hasShopInsurance = existingCoverage.includes('shopInsurance') && !existingCoverage.includes('none');
   const hasShopWarning = ((axis1 === 'S' || ratioObj.id === 'shop70') && !hasShopInsurance);
-  const shopGap = hasShopWarning ? Math.round(monthlyExpense * 3 * ratioObj.biFactor) : 0;
+  const shopGap = hasShopWarning ? (shopMonthlyExpense * 3) : 0;
 
-  const totalGap = emergencyGap + healthGap + shopGap;
+  const totalGap = emergencyGap + healthGap + lifeDebtGap + shopGap;
 
   // คำนวณคะแนนความพร้อม 4 ด้าน (0–100) สำหรับกราฟรูปเพชร (Diamond Radar Chart)
   const emergencyScore = targetReserve > 0
     ? Math.min(100, Math.round((emergencyFund / targetReserve) * 100))
     : 100;
 
-  const healthScore = healthBenchmark > 0
-    ? Math.min(100, Math.round((existingHealthValue / healthBenchmark) * 100))
+  const totalPersonalTarget = healthBenchmark + lifeDebtBenchmark;
+  const totalPersonalHave = Math.min(healthBenchmark, existingHealthValue) + Math.min(lifeDebtBenchmark, existingLifeValue);
+  const healthScore = totalPersonalTarget > 0
+    ? Math.min(100, Math.round((totalPersonalHave / totalPersonalTarget) * 100))
     : 100;
 
   let shopScore;
@@ -576,10 +598,14 @@ function calculateProtectionGap({
     reserveMonths,
     targetReserve,
     emergencyGap,
-    baseHealthBenchmark,
     healthBenchmark,
     existingHealthValue,
     healthGap,
+    familyNeed,
+    debtNeed,
+    lifeDebtBenchmark,
+    existingLifeValue,
+    lifeDebtGap,
     hasShopInsurance,
     hasShopWarning,
     shopGap,

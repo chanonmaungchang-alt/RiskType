@@ -347,17 +347,17 @@
         </div>
       </div>
 
-      <!-- 4. แสดง Protection Gap ที่คำนวณได้ (พร้อมสูตรคำนวณเล็กๆ) -->
+      <!-- 4. แสดง Protection Gap ที่คำนวณได้ (พร้อมสูตรคำนวณเล็กๆ & ที่มาเกณฑ์อ้างอิง) -->
       <div class="retro-card result-section-card">
         <h3 class="card-section-title">
           <span class="title-dot"></span>
-          Protection Gap ที่คำนวณได้
+          Protection Gap ที่คำนวณได้ (แยก 4 มิติ)
         </h3>
         <div class="total-gap-banner" id="res-total-gap-banner">
           <!-- Total gap -->
         </div>
         <div class="gap-cards-stack" id="res-gap-breakdown">
-          <!-- 3 Gap detail cards with small formulas -->
+          <!-- 4 Gap detail cards with small formulas -->
         </div>
       </div>
 
@@ -389,8 +389,56 @@
           </button>
         </div>
       </div>
+
+      <!-- Professional Disclaimer + ปุ่มเล็กๆ ดูที่มาการคำนวณ -->
+      <div class="result-disclaimer-wrap">
+        <p class="result-disclaimer">
+          <strong>หมายเหตุ:</strong> ตัวเลขข้างต้นเป็นการประเมินช่องว่างความคุ้มครองเบื้องต้น (Protection Gap Estimation) ตามหลักการวางแผนการเงินส่วนบุคคลเพื่อสร้างความตระหนักรู้เท่านั้น ไม่ใช่การเสนอขายประกันภัยหรือการพิจารณารับประกันจริง ผู้ใช้งานควรตรวจสอบเงื่อนไขและวงเงินในกรมธรรม์จริงก่อนตัดสินใจ
+        </p>
+        <button type="button" class="btn-methodology-mini" id="btn-open-methodology">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+          <span>ดูที่มาของการคำนวณ Protection Gap</span>
+        </button>
+      </div>
     </section>
   </main>
+
+  <!-- Modal แสดงที่มาของสูตรและเกณฑ์อ้างอิง Protection Gap -->
+  <div class="modal-backdrop" id="methodology-modal" hidden role="dialog" aria-modal="true" aria-labelledby="methodology-modal-title">
+    <div class="retro-card modal-card">
+      <button type="button" class="modal-close-btn" id="btn-methodology-close" aria-label="ปิดหน้าต่าง">✕</button>
+      <div class="methodology-modal-body">
+        <span class="banner-kicker" style="margin-bottom:8px;">METHODOLOGY</span>
+        <h3 id="methodology-modal-title" style="font-size:1.18rem; color:var(--oic-blue); margin-bottom:10px;">ที่มาของสูตรและเกณฑ์อ้างอิง Protection Gap</h3>
+        <ul class="methodology-modal-list">
+          <li>
+            <strong>1. เงินสำรองฉุกเฉิน (6–9 เดือน)</strong>
+            <span>อ้างอิงหลักการวางแผนการเงินส่วนบุคคลสำหรับอาชีพอิสระและ SME (แนวทาง ตลท. / ธปท. / CFP) ที่แนะนำสำรองสภาพคล่องอย่างน้อย 6 เดือน และปรับเพิ่มเป็น 9 เดือนในกลุ่มที่มีความเสี่ยงเงินจมสต๊อกหรือสภาพคล่องรั่วไหลสูง (<code>S-W-K</code>, <code>S-W-U</code>)</span>
+          </li>
+          <li>
+            <strong>2. สุขภาพ &amp; โรคร้ายแรง (1.5–2.5 ล้านบาท)</strong>
+            <span>อ้างอิงช่วงค่ารักษาโรคร้ายแรงเฉลี่ย (มะเร็ง โรคหัวใจ หลอดเลือดสมอง) ใน รพ.เอกชนไทย โดยให้เกณฑ์สูงกว่าในกลุ่มแกน <code>P</code> ที่ความเสี่ยงหลักอยู่ที่ตัวบุคคล และหักลบเฉพาะวงเงินประกันสุขภาพจริง</span>
+          </li>
+          <li>
+            <strong>3. ค่าประมาณการสิทธิพื้นฐาน (~100,000 บาท)</strong>
+            <span>ประกันสังคมและบัตรทองคุ้มครองค่ารักษาที่ รพ.ตามสิทธิ แต่ไม่ครอบคลุมส่วนต่าง รพ.เอกชนนอกสิทธิหรือยานอกบัญชี จึงใช้ค่าตัวแทน (Proxy) เพื่อสะท้อนความคุ้มครองส่วนเพิ่มที่ยังต้องมี</span>
+          </li>
+          <li>
+            <strong>4. คุ้มครองครอบครัว &amp; หนี้สิน (Expense Replacement)</strong>
+            <span>แยกคำนวณจากประกันสุขภาพอย่างชัดเจน โดยกันทุนตั้งหลักให้คนข้างหลัง 3 ปี (<code>รายจ่ายส่วนตัว × 36 เดือน</code>) และสำรองภาระหนี้ 2 ปี (<code>รายจ่ายรวม × 24 เดือน</code>) หักลบเฉพาะประกันชีวิต/คุ้มครองสินเชื่อ</span>
+          </li>
+          <li>
+            <strong>5. ร้านค้า &amp; ธุรกิจหยุดชะงัก (BI 3 เดือน)</strong>
+            <span>คำนวณตรงจาก <code>รายจ่ายคงที่ฝั่งร้านค้าต่อเดือน × 3 เดือน</code> ซึ่งเป็นระยะเวลาฟื้นฟูและซ่อมแซมกิจการเฉลี่ยเบื้องต้น (Indemnity Period)</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
 
   <!-- Modal แสดงรายละเอียดตัวละคร (จากหน้าคลังตัวละคร) -->
   <div class="modal-backdrop" id="char-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-char-name">

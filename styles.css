@@ -1404,6 +1404,94 @@ p {
   line-height: 1.45;
 }
 
+/* Result Disclaimer + ปุ่มเล็กๆ ดูที่มาการคำนวณ */
+.result-disclaimer-wrap {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.result-disclaimer {
+  margin: 0;
+  padding: 11px 13px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  font-size: 0.74rem;
+  color: var(--ci-slate);
+  line-height: 1.55;
+  width: 100%;
+}
+
+.btn-methodology-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(18, 77, 129, 0.28);
+  background: var(--white);
+  color: var(--oic-blue);
+  font-family: 'Prompt', sans-serif;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.btn-methodology-mini:hover {
+  background: var(--ci-coral-soft);
+  border-color: var(--ci-coral);
+  color: var(--ci-coral-dark);
+}
+
+/* Methodology Modal Content */
+.methodology-modal-body {
+  padding-right: 4px;
+}
+
+.methodology-modal-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.methodology-modal-list li {
+  background: var(--ci-cream);
+  border: 1.5px solid var(--card-border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.methodology-modal-list strong {
+  font-family: 'Prompt', sans-serif;
+  font-size: 0.86rem;
+  color: var(--oic-blue);
+}
+
+.methodology-modal-list span {
+  font-size: 0.78rem;
+  color: var(--ink-body);
+  line-height: 1.5;
+}
+
+.methodology-modal-list code {
+  font-family: 'IBM Plex Sans Thai Looped', monospace;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 0 4px;
+  border-radius: 4px;
+  color: var(--ci-coral-dark);
+  font-weight: 600;
+}
+
 /* Recommendations */
 .blindspot-alert {
   background: var(--ci-red-soft);
